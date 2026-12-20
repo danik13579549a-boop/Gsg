@@ -1,24 +1,25 @@
 
-name: Inspect ZIP
+name: Extract Distance Touch APK
 
 on:
   workflow_dispatch:
 
 jobs:
-  inspect:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Download repository
         uses: actions/checkout@v4
 
-      - name: Inspect ZIP
+      - name: Extract APK
         run: |
-          mkdir project
           unzip "*.zip" -d project
+          mkdir -p output
+          cp project/app-debug.apk output/DistanceTouch.apk
 
-          echo "===== ZIP CONTENTS ====="
-          find project -maxdepth 6 -type f | head -300
-
-          echo "===== GRADLE FILES ====="
-          find project -type f \( -name "gradlew" -o -name "build.gradle" -o -name "build.gradle.kts" \)
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DistanceTouch-APK
+          path: output/DistanceTouch.apk
